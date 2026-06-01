@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basketsort</title>
+  <meta name="description" content="Basketsort is a satisfying supermarket sorting puzzle game about matching products, filling baskets, and keeping the conveyor moving.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #10213a;
+      --muted: #52677a;
+      --teal: #2da7b1;
+      --red: #f42d24;
+      --gold: #ffc328;
+      --paper: rgba(255, 255, 255, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.88)),
+        url("GameTemplate/GameTemplate/Assets.xcassets/mainmenu_bg_entrance.imageset/mainmenu_bg_entrance.png") center / cover fixed;
+      line-height: 1.55;
+    }
+
+    main {
+      width: min(1040px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0;
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(56px, 10vw, 112px);
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    .tagline {
+      margin: 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 8px;
+      color: white;
+      background: var(--teal);
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(25, 93, 104, 0.18);
+    }
+
+    .button.primary {
+      background: var(--red);
+    }
+
+    section {
+      margin: 48px 0;
+      padding: 32px;
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 18px 48px rgba(22, 59, 70, 0.12);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .feature {
+      min-height: 132px;
+      padding: 20px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 2px solid rgba(45, 167, 177, 0.18);
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .feature span {
+      color: var(--muted);
+    }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .screenshots img {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 16px 38px rgba(16, 33, 58, 0.24);
+    }
+
+    footer {
+      padding: 24px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    footer a {
+      color: var(--teal);
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: min(100% - 24px, 560px);
+        padding: 28px 0;
+      }
+
+      .hero {
+        min-height: 72vh;
+      }
+
+      .tagline {
+        font-size: 20px;
+      }
+
+      section {
+        padding: 24px;
+      }
+
+      .features,
+      .screenshots {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Basketsort</h1>
+        <p class="tagline">A satisfying supermarket sorting puzzle where matching products flow through the conveyor and land neatly in the right basket.</p>
+        <div class="actions">
+          <a class="button primary" href="#about">About the Game</a>
+          <a class="button" href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>Sort fast. Match smart. Fill every basket.</h2>
+      <p>Basketsort turns supermarket organization into a bright, polished puzzle challenge. Move products on the shelf, connect matching goods, and send them onto a smooth conveyor system before time runs out.</p>
+      <p>Each order asks for specific products. Your job is to create clean matches, keep the flow moving, and earn stars by finishing quickly.</p>
+      <div class="features">
+        <div class="feature">
+          <strong>Match Products</strong>
+          <span>Move goods to create lines of three or more matching items.</span>
+        </div>
+        <div class="feature">
+          <strong>Fill Baskets</strong>
+          <span>Deliver the requested items into tidy shopping baskets.</span>
+        </div>
+        <div class="feature">
+          <strong>Beat the Clock</strong>
+          <span>Complete orders quickly to unlock stronger star ratings.</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Screenshots</h2>
+      <p>Preview the supermarket shelf, conveyor delivery, and basket sorting gameplay.</p>
+      <div class="screenshots">
+        <img src="appstore_submission/screenshots/iphone_6_3_1206x2622/01_basketsort.png" alt="Basketsort main menu screenshot">
+        <img src="appstore_submission/screenshots/iphone_6_3_1206x2622/02_basketsort.png" alt="Basketsort gameplay screenshot">
+        <img src="appstore_submission/screenshots/iphone_6_3_1206x2622/03_basketsort.png" alt="Basketsort conveyor screenshot">
+      </div>
+    </section>
+
+    <section>
+      <h2>App Store Summary</h2>
+      <p><strong>Subtitle:</strong> Sort, match, and fill every basket.</p>
+      <p><strong>Keywords:</strong> basket sort, match 3, sorting game, supermarket, puzzle, food game, casual, conveyor, goods, shopping, organize, logic, brain, relaxing</p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Basketsort. </span>
+      <a href="privacy.html">Privacy Policy</a>
+    </footer>
+  </main>
+</body>
+</html>
